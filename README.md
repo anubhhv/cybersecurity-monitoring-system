@@ -56,7 +56,7 @@ CYBERSECURITY_MONITOR/
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/your-username/cybersecurity-monitor.git
+   git clone https://github.com/anubhhv/cybersecurity-monitoring-system.git
    cd cybersecurity-monitor
    ```
 
