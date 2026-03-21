@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Cybersecurity Monitoring System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="main-title">CYBERSECURITY MONITORING SYSTEM</h1>
+            <nav class="nav">
+                <div class="brand">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>SECURE SYSTEMS</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#dashboard" class="active">DASHBOARD</a>
+                    <a href="#analytics">ANALYTICS</a>
+                    <a href="#logs">SYSTEM LOGS</a>
+                    <a href="#settings">SETTINGS</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2 class="hero-title">
+                NO BREACHES,<br>
+                ONLY BOLD MOVES
+            </h2>
+            <p class="hero-subtitle">
+                AI-POWERED THREAT DETECTION THAT PREDICTS FAILURES BEFORE THEY OCCUR
+            </p>
+            <div class="hero-actions">
+                <button id="toggleMonitoring" class="btn btn-primary">
+                    <i class="fas fa-play"></i> START MONITORING
+                </button>
+                <button id="exportLogs" class="btn btn-secondary">
+                    <i class="fas fa-download"></i> EXPORT LOGS
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Threat Status Banner -->
+    <section class="threat-banner" id="threatBanner">
+        <div class="container">
+            <div class="threat-content">
+                <div class="threat-info">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <h3 id="threatLevel">NORMAL</h3>
+                        <p id="threatDetails">System operating normally</p>
+                    </div>
+                </div>
+                <div class="threat-score">
+                    <span>THREAT SCORE</span>
+                    <div class="score" id="threatScore">0</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Dashboard -->
+    <section class="metrics-section">
+        <div class="container">
+            <div class="metrics-grid">
+                <!-- CPU Card -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i class="fas fa-microchip"></i>
+                        <span>CPU LOAD</span>
+                    </div>
+                    <div class="metric-value" id="cpuValue">0%</div>
+                    <div class="metric-bar">
+                        <div class="metric-fill cpu-fill" id="cpuBar"></div>
+                    </div>
+                    <div class="metric-status" id="cpuStatus">Normal</div>
+                </div>
+
+                <!-- Memory Card -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i class="fas fa-memory"></i>
+                        <span>MEMORY</span>
+                    </div>
+                    <div class="metric-value" id="memoryValue">0%</div>
+                    <div class="metric-bar">
+                        <div class="metric-fill memory-fill" id="memoryBar"></div>
+                    </div>
+                    <div class="metric-status" id="memoryStatus">Normal</div>
+                </div>
+
+                <!-- Disk I/O Card -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i class="fas fa-hdd"></i>
+                        <span>DISK I/O</span>
+                    </div>
+                    <div class="metric-value" id="diskValue">0%</div>
+                    <div class="metric-bar">
+                        <div class="metric-fill disk-fill" id="diskBar"></div>
+                    </div>
+                    <div class="metric-status" id="diskStatus">Normal</div>
+                </div>
+
+                <!-- Network Card -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <i class="fas fa-network-wired"></i>
+                        <span>NETWORK</span>
+                    </div>
+                    <div class="metric-value" id="networkValue">0%</div>
+                    <div class="metric-bar">
+                        <div class="metric-fill network-fill" id="networkBar"></div>
+                    </div>
+                    <div class="metric-status" id="networkStatus">Normal</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-section">
+        <div class="container">
+            <div class="charts-grid">
+                <!-- Time Series Chart -->
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-line"></i> TIME-SERIES ANALYSIS</h3>
+                    <canvas id="timeSeriesChart"></canvas>
+                </div>
+
+                <!-- Anomaly Detection -->
+                <div class="chart-card">
+                    <h3><i class="fas fa-brain"></i> AI ANOMALY DETECTION</h3>
+                    <canvas id="anomalyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alerts Section -->
+    <section class="alerts-section">
+        <div class="container">
+            <div class="alerts-header">
+                <h3><i class="fas fa-bell"></i> REAL-TIME ALERTS</h3>
+                <div class="alert-filters">
+                    <button class="filter-btn active" data-filter="all">ALL</button>
+                    <button class="filter-btn" data-filter="critical">CRITICAL</button>
+                    <button class="filter-btn" data-filter="warning">WARNING</button>
+                    <button class="filter-btn" data-filter="info">INFO</button>
+                </div>
+            </div>
+            <div id="alertsContainer" class="alerts-container">
+                <!-- Alerts will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- System Logs Section -->
+    <section class="logs-section">
+        <div class="container">
+            <div class="logs-header">
+                <h3><i class="fas fa-file-alt"></i> SYSTEM LOGS</h3>
+                <button id="clearLogs" class="btn btn-small">
+                    <i class="fas fa-trash"></i> CLEAR
+                </button>
+            </div>
+            <div id="logsContainer" class="logs-container">
+                <!-- Logs will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/logger.js"></script>
+    <script src="js/metrics.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
